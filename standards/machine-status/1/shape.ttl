@@ -1,0 +1,21 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+@prefix std: <https://mapsofmaking.org/ns/standards/> .
+
+std:machine-status\/1 a sh:NodeShape ;
+  rdfs:label "Machine status"@en ;
+  rdfs:comment "Whether a machine can be used now. Its own file, so that a volunteer can tag a machine without being able to edit it."@en ;
+  sh:targetClass lab:MachineStatus ;
+  sh:property
+    [ sh:path lab:machine ; sh:name "machine" ; sh:description "The machine record" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path lab:state ; sh:name "state" ; sh:description "lab:Working, lab:Limited or lab:OutOfOrder" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( lab:Working lab:Limited lab:OutOfOrder ) ] ,
+    [ sh:path schema:description ; sh:name "reason" ; sh:description "Why. Needed unless the machine works" ; sh:maxCount 1 ] ,
+    [ sh:path dct:modified ; sh:name "since" ; sh:description "When the state was set" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ,
+    [ sh:path dct:creator ; sh:name "set by" ; sh:description "WebID of the person" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path dct:conformsTo ; sh:name "standard" ; sh:description "The address of this standard" ; sh:hasValue std:machine-status\/1 ; sh:severity sh:Warning ] ;
+  sh:or ( [ sh:property [ sh:path lab:state ; sh:hasValue lab:Working ] ] [ sh:property [ sh:path schema:description ; sh:minCount 1 ] ] ) ;
+  sh:message "A limited or out-of-order machine needs a reason" .

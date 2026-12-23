@@ -1,0 +1,22 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix mom: <https://mapsofmaking.org/ns/mom#> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+@prefix std: <https://mapsofmaking.org/ns/standards/> .
+
+std:equipment-type\/1 a sh:NodeShape ;
+  rdfs:label "Equipment type"@en ;
+  rdfs:comment "A kind of machine or tool, with the defaults a lab starts from. A lab may always be stricter."@en ;
+  sh:targetClass lab:EquipmentType ;
+  sh:property
+    [ sh:path skos:prefLabel ; sh:name "name" ; sh:description "At most one per language; English is required" ; sh:minCount 1 ; sh:uniqueLang true ; sh:datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ] ,
+    [ sh:path skos:prefLabel ; sh:qualifiedValueShape [ sh:languageIn ( "en" ) ] ; sh:qualifiedMinCount 1 ; sh:message "An English name is required" ] ,
+    [ sh:path skos:exactMatch ; sh:name "Wikipedia page" ; sh:description "What Open Know-Where uses to name it" ; sh:nodeKind sh:IRI ; sh:pattern "^https://en\\.wikipedia\\.org/wiki/" ; sh:severity sh:Warning ] ,
+    [ sh:path lab:riskLevel ; sh:name "risk level" ; sh:description "lab:RiskLow, lab:RiskMedium or lab:RiskHigh" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( lab:RiskLow lab:RiskMedium lab:RiskHigh ) ] ,
+    [ sh:path lab:defaultSkill ; sh:name "skill needed" ; sh:description "Needed for high risk" ; sh:maxCount 1 ; sh:class lab:Skill ] ,
+    [ sh:path mom:process ; sh:name "process" ; sh:description "The matching Maps of Making activity" ; sh:nodeKind sh:IRI ] ,
+    [ sh:path lab:defaultServiceInterval ; sh:name "service every" ; sh:description "A duration such as P3M" ; sh:maxCount 1 ; sh:datatype xsd:duration ] ;
+  sh:or ( [ sh:not [ sh:property [ sh:path lab:riskLevel ; sh:hasValue lab:RiskHigh ] ] ] [ sh:property [ sh:path lab:defaultSkill ; sh:minCount 1 ] ] ) ;
+  sh:message "A high-risk type needs a default skill" .

@@ -1,0 +1,4 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+
+<#cork> a skos:Concept , lab:MaterialType ; skos:prefLabel "Cork"@en , "Liège"@fr , "Kurk"@nl ; skos:exactMatch <https://en.wikipedia.org/wiki/Cork_(material)> .

@@ -1,0 +1,39 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix mom: <https://mapsofmaking.org/ns/mom#> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+@prefix mat: <https://mapsofmaking.org/ns/material#> .
+
+# Status: draft. lab:neverWith is not complete: a missing line does not mean safe.
+# PVC releases chlorine compounds when cut with a laser.
+
+mat:wood a skos:Concept , lab:MaterialType ; skos:prefLabel "Solid wood"@en , "Bois massif"@fr , "Massief hout"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Wood> .
+mat:plywood a skos:Concept , lab:MaterialType ; skos:prefLabel "Plywood"@en , "Contreplaqué"@fr , "Multiplex"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Plywood> ; skos:broader mat:wood .
+mat:mdf a skos:Concept , lab:MaterialType ; skos:prefLabel "MDF"@en , "MDF"@fr , "MDF"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Medium-density_fibreboard> ; skos:broader mat:wood .
+mat:acrylic a skos:Concept , lab:MaterialType ; skos:prefLabel "Acrylic (PMMA)"@en , "Acrylique (PMMA)"@fr , "Acrylaat (PMMA)"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Poly(methyl_methacrylate)> .
+mat:pvc a skos:Concept , lab:MaterialType ; skos:prefLabel "PVC"@en , "PVC"@fr , "PVC"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Polyvinyl_chloride> ; lab:neverWith mom:LaserCutting .
+mat:vinyl-film a skos:Concept , lab:MaterialType ; skos:prefLabel "Vinyl film (PVC)"@en , "Film vinyle (PVC)"@fr , "Vinylfolie (PVC)"@nl ; skos:broader mat:pvc ; lab:neverWith mom:LaserCutting .
+mat:cardboard a skos:Concept , lab:MaterialType ; skos:prefLabel "Cardboard"@en , "Carton"@fr , "Karton"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Cardboard> .
+mat:paper a skos:Concept , lab:MaterialType ; skos:prefLabel "Paper"@en , "Papier"@fr , "Papier"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Paper> .
+mat:leather a skos:Concept , lab:MaterialType ; skos:prefLabel "Leather"@en , "Cuir"@fr , "Leer"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Leather> .
+mat:textile a skos:Concept , lab:MaterialType ; skos:prefLabel "Textile"@en , "Textile"@fr , "Textiel"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Textile> .
+mat:steel a skos:Concept , lab:MaterialType ; skos:prefLabel "Steel"@en , "Acier"@fr , "Staal"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Steel> .
+mat:aluminium a skos:Concept , lab:MaterialType ; skos:prefLabel "Aluminium"@en , "Aluminium"@fr , "Aluminium"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Aluminium> .
+mat:pla a skos:Concept , lab:MaterialType ; skos:prefLabel "PLA"@en , "PLA"@fr , "PLA"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Polylactic_acid> .
+mat:abs a skos:Concept , lab:MaterialType ; skos:prefLabel "ABS"@en , "ABS"@fr , "ABS"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Acrylonitrile_butadiene_styrene> .
+mat:petg a skos:Concept , lab:MaterialType ; skos:prefLabel "PETG"@en , "PETG"@fr , "PETG"@nl .
+mat:nylon a skos:Concept , lab:MaterialType ; skos:prefLabel "Nylon"@en , "Nylon"@fr , "Nylon"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Nylon> .
+mat:resin a skos:Concept , lab:MaterialType ; skos:prefLabel "Printing resin"@en , "Résine d'impression"@fr , "Printhars"@nl .

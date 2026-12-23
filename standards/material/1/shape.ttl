@@ -1,0 +1,16 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+@prefix std: <https://mapsofmaking.org/ns/standards/> .
+
+std:material\/1 a sh:NodeShape ;
+  rdfs:label "Material type"@en ;
+  rdfs:comment "A material people work with, and what it must never be used for."@en ;
+  sh:targetClass lab:MaterialType ;
+  sh:property
+    [ sh:path skos:prefLabel ; sh:name "name" ; sh:description "At most one per language; English is required" ; sh:minCount 1 ; sh:uniqueLang true ; sh:datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ] ,
+    [ sh:path skos:prefLabel ; sh:qualifiedValueShape [ sh:languageIn ( "en" ) ] ; sh:qualifiedMinCount 1 ; sh:message "An English name is required" ] ,
+    [ sh:path skos:exactMatch ; sh:name "Wikipedia page" ; sh:description "What Open Know-Where uses to name it" ; sh:nodeKind sh:IRI ; sh:pattern "^https://en\\.wikipedia\\.org/wiki/" ; sh:severity sh:Warning ] ,
+    [ sh:path skos:broader ; sh:name "part of" ; sh:description "A wider material" ; sh:nodeKind sh:IRI ] ,
+    [ sh:path lab:neverWith ; sh:name "never with" ; sh:description "A process that is dangerous with this material" ; sh:nodeKind sh:IRI ] .

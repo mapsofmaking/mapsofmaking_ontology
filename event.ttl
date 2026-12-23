@@ -1,0 +1,11 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mom: <https://mapsofmaking.org/ns/mom#> .
+
+# Terms that link an event into Maps of Making. The Events app agreed them with
+# the calendar app under the placeholder https://mapsofmaking.org/ns# ; this is
+# their real address. Readers should accept the placeholder until it is gone.
+
+mom:space a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "space"@en ; rdfs:comment "The space that holds the event."@en .
+mom:machine a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "machine"@en ; rdfs:comment "A machine or tool the event uses."@en .
+mom:publicationStatus a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "publication status"@en ; rdfs:comment "draft, published or closed (past and wrapped up)."@en .
+mom:process a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "process"@en ; rdfs:comment "The activity an equipment type is used for."@en .

@@ -1,0 +1,6 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+
+<#kiln-2> a skos:Concept , lab:Skill ; skos:prefLabel "Kiln firing, works alone"@en ;
+  lab:level 2 ; lab:safetyCritical true ; lab:renewAfter "P2Y"^^xsd:duration .

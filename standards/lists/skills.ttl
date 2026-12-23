@@ -1,0 +1,35 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+@prefix skill: <https://mapsofmaking.org/ns/skill#> .
+
+# Status: draft. Levels and renewal periods must be reviewed by lab managers.
+
+skill:laser-cutting-1 a skos:Concept , lab:Skill ; skos:prefLabel "Laser cutting, supervised"@en , "Découpe laser, sous supervision"@fr , "Lasersnijden, onder toezicht"@nl ;
+  lab:level 1 ; lab:safetyCritical true .
+skill:laser-cutting-2 a skos:Concept , lab:Skill ; skos:prefLabel "Laser cutting, works alone"@en , "Découpe laser, en autonomie"@fr , "Lasersnijden, zelfstandig"@nl ;
+  lab:level 2 ; lab:safetyCritical true ; lab:requires skill:laser-cutting-1 ; lab:renewAfter "P2Y"^^xsd:duration .
+skill:cnc-routing-1 a skos:Concept , lab:Skill ; skos:prefLabel "CNC routing, supervised"@en , "Fraisage CNC, sous supervision"@fr , "CNC-frezen, onder toezicht"@nl ;
+  lab:level 1 ; lab:safetyCritical true .
+skill:cnc-routing-2 a skos:Concept , lab:Skill ; skos:prefLabel "CNC routing, works alone"@en , "Fraisage CNC, en autonomie"@fr , "CNC-frezen, zelfstandig"@nl ;
+  lab:level 2 ; lab:safetyCritical true ; lab:requires skill:cnc-routing-1 ; lab:renewAfter "P2Y"^^xsd:duration .
+skill:milling-1 a skos:Concept , lab:Skill ; skos:prefLabel "Metal milling, supervised"@en , "Fraisage, sous supervision"@fr , "Frezen, onder toezicht"@nl ;
+  lab:level 1 ; lab:safetyCritical true .
+skill:milling-2 a skos:Concept , lab:Skill ; skos:prefLabel "Metal milling, works alone"@en , "Fraisage, en autonomie"@fr , "Frezen, zelfstandig"@nl ;
+  lab:level 2 ; lab:safetyCritical true ; lab:requires skill:milling-1 ; lab:renewAfter "P2Y"^^xsd:duration .
+skill:turning-1 a skos:Concept , lab:Skill ; skos:prefLabel "Turning on a lathe, supervised"@en , "Tournage, sous supervision"@fr , "Draaien, onder toezicht"@nl ;
+  lab:level 1 ; lab:safetyCritical true .
+skill:turning-2 a skos:Concept , lab:Skill ; skos:prefLabel "Turning on a lathe, works alone"@en , "Tournage, en autonomie"@fr , "Draaien, zelfstandig"@nl ;
+  lab:level 2 ; lab:safetyCritical true ; lab:requires skill:turning-1 ; lab:renewAfter "P2Y"^^xsd:duration .
+skill:welding-1 a skos:Concept , lab:Skill ; skos:prefLabel "Welding, supervised"@en , "Soudage, sous supervision"@fr , "Lassen, onder toezicht"@nl ;
+  lab:level 1 ; lab:safetyCritical true .
+skill:welding-2 a skos:Concept , lab:Skill ; skos:prefLabel "Welding, works alone"@en , "Soudage, en autonomie"@fr , "Lassen, zelfstandig"@nl ;
+  lab:level 2 ; lab:safetyCritical true ; lab:requires skill:welding-1 ; lab:renewAfter "P2Y"^^xsd:duration .
+skill:table-saw-1 a skos:Concept , lab:Skill ; skos:prefLabel "Table saw, supervised"@en , "Scie sur table, sous supervision"@fr , "Tafelzaag, onder toezicht"@nl ;
+  lab:level 1 ; lab:safetyCritical true .
+skill:table-saw-2 a skos:Concept , lab:Skill ; skos:prefLabel "Table saw, works alone"@en , "Scie sur table, en autonomie"@fr , "Tafelzaag, zelfstandig"@nl ;
+  lab:level 2 ; lab:safetyCritical true ; lab:requires skill:table-saw-1 ; lab:renewAfter "P2Y"^^xsd:duration .
+skill:band-saw-1 a skos:Concept , lab:Skill ; skos:prefLabel "Band saw, supervised"@en , "Scie à ruban, sous supervision"@fr , "Lintzaag, onder toezicht"@nl ;
+  lab:level 1 ; lab:safetyCritical true .
+skill:band-saw-2 a skos:Concept , lab:Skill ; skos:prefLabel "Band saw, works alone"@en , "Scie à ruban, en autonomie"@fr , "Lintzaag, zelfstandig"@nl ;
+  lab:level 2 ; lab:safetyCritical true ; lab:requires skill:band-saw-1 ; lab:renewAfter "P2Y"^^xsd:duration .

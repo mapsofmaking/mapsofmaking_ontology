@@ -1,0 +1,5 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+
+<#kiln> a skos:Concept , lab:EquipmentType ; skos:prefLabel "Kiln"@en , "Four à céramique"@fr , "Oven"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Kiln> ; lab:riskLevel lab:RiskMedium .

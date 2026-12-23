@@ -1,0 +1,15 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix iop: <https://mapsofmaking.org/ns/iop#> .
+@prefix mat: <https://mapsofmaking.org/ns/material#> .
+@prefix inv: <https://w3id.org/solid-inventory/vocab#> .
+@prefix std: <https://mapsofmaking.org/ns/standards/> .
+
+<#it> a iop:Equipment , schema:IndividualProduct , inv:Machine ;
+  dct:conformsTo std:machine\/1 ;
+  schema:name "Laser 1" ; schema:manufacturer "Trotec" ; schema:model "Speedy 100" ; schema:serialNumber "SP-0042" ;
+  schema:category <https://en.wikipedia.org/wiki/Laser_cutting> ;
+  inv:workWidth [ a schema:QuantitativeValue ; schema:value 610 ; schema:unitCode "MMT" ] ; inv:workLength [ a schema:QuantitativeValue ; schema:value 305 ; schema:unitCode "MMT" ] ; inv:laserPower [ a schema:QuantitativeValue ; schema:value 60 ; schema:unitCode "WTT" ] ;
+  inv:worksMaterial mat:plywood , mat:acrylic ; inv:lifecycle inv:InService ; inv:bookable true ;
+  dct:created "2027-01-11T09:00:00+01:00"^^xsd:dateTime .

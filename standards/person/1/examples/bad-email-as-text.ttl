@@ -1,0 +1,10 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix std: <https://mapsofmaking.org/ns/standards/> .
+
+<#it> a vcard:Individual , schema:Person ; dct:conformsTo std:person\/1 ; vcard:fn "Sam Example" ;
+  vcard:hasEmail <#it-e0> ; schema:knowsLanguage "fr" ;
+  dct:created "2027-01-12T10:00:00+01:00"^^xsd:dateTime .
+<#it-e0> a vcard:Home ; vcard:value "sam@example.org" .
