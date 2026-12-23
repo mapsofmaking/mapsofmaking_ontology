@@ -1,0 +1,11 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+
+# Back to back is fine, and a cancelled booking frees its slot.
+<#b-0001> a schema:ReserveAction ; schema:object <../../inventory/items/laser-1.ttl#it> ; schema:agent <../../contacts/p-7f3a.ttl#it> ;
+  schema:startTime "2027-03-01T14:00:00+01:00"^^xsd:dateTime ; schema:endTime "2027-03-01T15:00:00+01:00"^^xsd:dateTime ; lab:state lab:Confirmed .
+<#b-0002> a schema:ReserveAction ; schema:object <../../inventory/items/laser-1.ttl#it> ; schema:agent <../../contacts/p-7f3a.ttl#it> ;
+  schema:startTime "2027-03-01T15:00:00+01:00"^^xsd:dateTime ; schema:endTime "2027-03-01T16:00:00+01:00"^^xsd:dateTime ; lab:state lab:Confirmed .
+<#b-0003> a schema:ReserveAction ; schema:object <../../inventory/items/laser-1.ttl#it> ; schema:agent <../../contacts/p-7f3a.ttl#it> ;
+  schema:startTime "2027-03-01T14:30:00+01:00"^^xsd:dateTime ; schema:endTime "2027-03-01T15:30:00+01:00"^^xsd:dateTime ; lab:state lab:Cancelled .

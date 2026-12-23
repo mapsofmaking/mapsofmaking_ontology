@@ -1,0 +1,41 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix mom: <https://mapsofmaking.org/ns/mom#> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+
+# Terms shared by the lab management apps, only for what schema.org, vCard and
+# mom: do not say. Terms are added, never renamed: files on pods carry them.
+# Status: draft. How records use them: standards/.
+
+lab:MachineStatus a rdfs:Class ; rdfs:label "machine status"@en ; rdfs:comment "Whether one machine can be used now."@en .
+lab:EquipmentType a rdfs:Class ; rdfs:label "equipment type"@en ; rdfs:comment "A kind of machine or tool."@en .
+lab:MaterialType a rdfs:Class ; rdfs:label "material type"@en ; rdfs:comment "A material people work with."@en .
+lab:Skill a rdfs:Class ; rdfs:label "skill"@en ; rdfs:comment "Something a person can be signed off for."@en .
+
+lab:machine a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "machine"@en ; rdfs:comment "The machine a status, issue or rule is about."@en .
+lab:state a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "state"@en ; rdfs:comment "The current state, one of the fixed choices of that record's standard."@en .
+lab:riskLevel a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "risk level"@en ; rdfs:comment "How dangerous this type is when used wrongly."@en .
+lab:defaultSkill a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "default skill"@en ; rdfs:comment "The skill a lab starts from for this type."@en .
+lab:defaultServiceInterval a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "default service interval"@en ; rdfs:comment "How often this type is serviced, unless the lab decides otherwise."@en .
+lab:neverWith a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "never with"@en ; rdfs:comment "A process that is dangerous with this material."@en .
+lab:level a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "level"@en ; rdfs:comment "1 under supervision, 2 alone, 3 able to teach."@en .
+lab:requires a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "requires"@en ; rdfs:comment "A skill needed before this one."@en .
+lab:safetyCritical a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "safety-critical"@en ; rdfs:comment "True when a mistake can injure someone."@en .
+lab:renewAfter a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "renew after"@en ; rdfs:comment "How long a sign-off for this skill lasts."@en .
+lab:course a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "course"@en ; rdfs:comment "The course a training class follows."@en .
+
+lab:Working a skos:Concept ; skos:prefLabel "Working"@en , "En service"@fr , "Werkt"@nl .
+lab:Limited a skos:Concept ; skos:prefLabel "Limited"@en , "Limité"@fr , "Beperkt"@nl .
+lab:OutOfOrder a skos:Concept ; skos:prefLabel "Out of order"@en , "Hors service"@fr , "Buiten dienst"@nl .
+lab:Requested a skos:Concept ; skos:prefLabel "Requested"@en , "Demandé"@fr , "Aangevraagd"@nl .
+lab:Confirmed a skos:Concept ; skos:prefLabel "Confirmed"@en , "Confirmé"@fr , "Bevestigd"@nl .
+lab:Cancelled a skos:Concept ; skos:prefLabel "Cancelled"@en , "Annulé"@fr , "Geannuleerd"@nl .
+lab:RiskLow a skos:Concept ; skos:prefLabel "Low risk"@en , "Risque faible"@fr , "Laag risico"@nl .
+lab:RiskMedium a skos:Concept ; skos:prefLabel "Medium risk"@en , "Risque moyen"@fr , "Gemiddeld risico"@nl .
+lab:RiskHigh a skos:Concept ; skos:prefLabel "High risk"@en , "Risque élevé"@fr , "Hoog risico"@nl .
+
+# Measures: a value with a UN/CEFACT unit code.
+lab:LengthInMillimetres a sh:NodeShape ; sh:property [ sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ] , [ sh:path schema:unitCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "MMT" ) ] .
+lab:PowerInWatts a sh:NodeShape ; sh:property [ sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ] , [ sh:path schema:unitCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "WTT" ) ] .

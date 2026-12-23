@@ -1,0 +1,29 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix mom: <https://mapsofmaking.org/ns/mom#> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+@prefix std: <https://mapsofmaking.org/ns/standards/> .
+
+std:event\/1 a sh:NodeShape ;
+  rdfs:label "Event"@en ;
+  rdfs:comment "Something on a date in a space. A training class is an event that also points to its course."@en ;
+  sh:targetClass schema:Event ;
+  sh:property
+    [ sh:path schema:name ; sh:name "title" ; sh:description "What the public reads" ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path mom:publicationStatus ; sh:name "publication" ; sh:description "draft, published or closed" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "draft" "published" "closed" ) ] ,
+    [ sh:path schema:startDate ; sh:name "start" ; sh:description "With its offset. Needed once published" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] ,
+    [ sh:path schema:endDate ; sh:name "end" ; sh:description "With its offset, after the start. Needed once published" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] ,
+    [ sh:path schema:eventStatus ; sh:name "status" ; sh:description "A schema.org event status" ; sh:maxCount 1 ; sh:in ( schema:EventScheduled schema:EventCancelled schema:EventPostponed schema:EventRescheduled schema:EventMovedOnline ) ] ,
+    [ sh:path mom:space ; sh:name "space" ; sh:description "The space on the map" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path mom:machine ; sh:name "machines" ; sh:description "Machine records it uses" ; sh:nodeKind sh:IRI ] ,
+    [ sh:path schema:url ; sh:name "sign-up link" ; sh:description "Where to register" ; sh:maxCount 1 ] ,
+    [ sh:path lab:course ; sh:name "course" ; sh:description "For a training class" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path dct:conformsTo ; sh:name "standard" ; sh:description "The address of this standard" ; sh:hasValue std:event\/1 ; sh:severity sh:Warning ] ,
+    [ sh:path dct:created ; sh:name "created" ; sh:description "When the record was first written; never changed" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ,
+    [ sh:path dct:modified ; sh:name "modified" ; sh:description "Last change, by any app" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path schema:startDate ; sh:lessThan schema:endDate ; sh:message "The end must be after the start" ] ;
+  sh:or ( [ sh:property [ sh:path mom:publicationStatus ; sh:hasValue "draft" ] ] [ sh:property [ sh:path schema:startDate ; sh:minCount 1 ] , [ sh:path schema:endDate ; sh:minCount 1 ] ] ) ;
+  sh:message "A published event needs a start and an end" .

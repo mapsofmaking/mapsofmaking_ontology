@@ -1,0 +1,6 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix mom: <https://mapsofmaking.org/ns/mom#> .
+@prefix std: <https://mapsofmaking.org/ns/standards/> .
+
+<#event> a schema:Event ; dct:conformsTo std:event\/1 ; schema:name "Repair evening" ; mom:publicationStatus "draft" .

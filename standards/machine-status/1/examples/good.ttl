@@ -1,0 +1,9 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+@prefix std: <https://mapsofmaking.org/ns/standards/> .
+
+<#now> a lab:MachineStatus ; dct:conformsTo std:machine-status\/1 ;
+  lab:machine <../../inventory/items/laser-1.ttl#it> ; lab:state lab:OutOfOrder ; schema:description "Lens cracked" ;
+  dct:modified "2027-02-14T18:10:00+01:00"^^xsd:dateTime ; dct:creator <https://ana.example/profile/card#me> .

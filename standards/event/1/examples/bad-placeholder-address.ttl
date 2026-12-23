@@ -1,0 +1,10 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix mom: <https://mapsofmaking.org/ns#> .
+@prefix std: <https://mapsofmaking.org/ns/standards/> .
+
+<#event> a schema:Event ; dct:conformsTo std:event\/1 ; schema:name "Open day" ;
+  mom:publicationStatus "published" ; schema:eventStatus schema:EventScheduled ;
+  schema:startDate "2027-03-06T10:00:00+01:00"^^xsd:dateTime ; schema:endDate "2027-03-06T16:00:00+01:00"^^xsd:dateTime ;
+  mom:machine <../inventory/items/laser-1.ttl#it> .

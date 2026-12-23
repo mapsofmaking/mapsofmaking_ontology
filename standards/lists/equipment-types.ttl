@@ -1,0 +1,51 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix mom: <https://mapsofmaking.org/ns/mom#> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+@prefix eq: <https://mapsofmaking.org/ns/equipment#> .
+@prefix skill: <https://mapsofmaking.org/ns/skill#> .
+
+# The 21 types of the Inventory app, same ids and Wikipedia pages.
+# Status: draft. Risk levels are a first proposal: lab managers must review them.
+
+eq:fdm-printer a skos:Concept , lab:EquipmentType ; skos:prefLabel "3D printer (filament)"@en , "Imprimante 3D (filament)"@fr , "3D-printer (filament)"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/3D_printing> ; lab:riskLevel lab:RiskLow ; mom:process mom:ThreeDPrinting .
+eq:resin-printer a skos:Concept , lab:EquipmentType ; skos:prefLabel "3D printer (resin)"@en , "Imprimante 3D (résine)"@fr , "3D-printer (hars)"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/3D_printing> ; lab:riskLevel lab:RiskMedium ; mom:process mom:ThreeDPrinting .
+eq:laser-cutter a skos:Concept , lab:EquipmentType ; skos:prefLabel "Laser cutter"@en , "Découpeuse laser"@fr , "Lasersnijder"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Laser_cutting> ; lab:riskLevel lab:RiskHigh ; lab:defaultSkill skill:laser-cutting-2 ; mom:process mom:LaserCutting .
+eq:cnc-router a skos:Concept , lab:EquipmentType ; skos:prefLabel "CNC router"@en , "Fraiseuse CNC"@fr , "CNC-frees"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/CNC_router> ; lab:riskLevel lab:RiskHigh ; lab:defaultSkill skill:cnc-routing-2 ; mom:process mom:CNC .
+eq:milling-machine a skos:Concept , lab:EquipmentType ; skos:prefLabel "Milling machine"@en , "Fraiseuse"@fr , "Freesmachine"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Milling_(machining)> ; lab:riskLevel lab:RiskHigh ; lab:defaultSkill skill:milling-2 .
+eq:lathe a skos:Concept , lab:EquipmentType ; skos:prefLabel "Lathe"@en , "Tour"@fr , "Draaibank"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Lathe> ; lab:riskLevel lab:RiskHigh ; lab:defaultSkill skill:turning-2 ; mom:process mom:Turning .
+eq:vinyl-cutter a skos:Concept , lab:EquipmentType ; skos:prefLabel "Vinyl cutter"@en , "Plotter de découpe"@fr , "Snijplotter"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Vinyl_cutter> ; lab:riskLevel lab:RiskLow ; mom:process mom:VinylCutting .
+eq:embroidery-machine a skos:Concept , lab:EquipmentType ; skos:prefLabel "Embroidery machine"@en , "Brodeuse"@fr , "Borduurmachine"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Machine_embroidery> ; lab:riskLevel lab:RiskLow ; mom:process mom:Embroidery .
+eq:sewing-machine a skos:Concept , lab:EquipmentType ; skos:prefLabel "Sewing machine"@en , "Machine à coudre"@fr , "Naaimachine"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Sewing_machine> ; lab:riskLevel lab:RiskLow ; mom:process mom:Textiles .
+eq:welder a skos:Concept , lab:EquipmentType ; skos:prefLabel "Welder"@en , "Poste à souder"@fr , "Lasapparaat"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Welding> ; lab:riskLevel lab:RiskHigh ; lab:defaultSkill skill:welding-2 ; mom:process mom:Welding .
+eq:vacuum-former a skos:Concept , lab:EquipmentType ; skos:prefLabel "Vacuum former"@en , "Thermoformeuse"@fr , "Vacuümvormer"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Vacuum_forming> ; lab:riskLevel lab:RiskMedium ; mom:process mom:VacuumForming .
+eq:drill-press a skos:Concept , lab:EquipmentType ; skos:prefLabel "Drill press"@en , "Perceuse à colonne"@fr , "Kolomboor"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Drill_press> ; lab:riskLevel lab:RiskMedium .
+eq:table-saw a skos:Concept , lab:EquipmentType ; skos:prefLabel "Table saw"@en , "Scie sur table"@fr , "Tafelzaag"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Table_saw> ; lab:riskLevel lab:RiskHigh ; lab:defaultSkill skill:table-saw-2 ; mom:process mom:Woodworking .
+eq:band-saw a skos:Concept , lab:EquipmentType ; skos:prefLabel "Band saw"@en , "Scie à ruban"@fr , "Lintzaag"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Bandsaw> ; lab:riskLevel lab:RiskHigh ; lab:defaultSkill skill:band-saw-2 ; mom:process mom:Woodworking .
+eq:soldering-station a skos:Concept , lab:EquipmentType ; skos:prefLabel "Soldering station"@en , "Station de soudage"@fr , "Soldeerstation"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Soldering_iron> ; lab:riskLevel lab:RiskLow .
+eq:oscilloscope a skos:Concept , lab:EquipmentType ; skos:prefLabel "Oscilloscope"@en , "Oscilloscope"@fr , "Oscilloscoop"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Oscilloscope> ; lab:riskLevel lab:RiskLow .
+eq:drill a skos:Concept , lab:EquipmentType ; skos:prefLabel "Drill or driver"@en , "Perceuse ou visseuse"@fr , "Boor- of schroefmachine"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Drill> ; lab:riskLevel lab:RiskLow .
+eq:angle-grinder a skos:Concept , lab:EquipmentType ; skos:prefLabel "Angle grinder"@en , "Meuleuse d'angle"@fr , "Haakse slijper"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Angle_grinder> ; lab:riskLevel lab:RiskMedium .
+eq:jigsaw a skos:Concept , lab:EquipmentType ; skos:prefLabel "Jigsaw"@en , "Scie sauteuse"@fr , "Decoupeerzaag"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Jigsaw_(power_tool)> ; lab:riskLevel lab:RiskMedium ; mom:process mom:Woodworking .
+eq:sander a skos:Concept , lab:EquipmentType ; skos:prefLabel "Sander"@en , "Ponceuse"@fr , "Schuurmachine"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Sander> ; lab:riskLevel lab:RiskLow ; mom:process mom:Woodworking .
+eq:hand-tool a skos:Concept , lab:EquipmentType ; skos:prefLabel "Hand tool"@en , "Outil à main"@fr , "Handgereedschap"@nl ;
+  skos:exactMatch <https://en.wikipedia.org/wiki/Hand_tool> ; lab:riskLevel lab:RiskLow .

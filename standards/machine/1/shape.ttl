@@ -1,0 +1,33 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix lab: <https://mapsofmaking.org/ns/lab#> .
+@prefix inv: <https://w3id.org/solid-inventory/vocab#> .
+@prefix std: <https://mapsofmaking.org/ns/standards/> .
+
+std:machine\/1 a sh:NodeShape ;
+  rdfs:label "Machine"@en ;
+  rdfs:comment "One physical machine in one lab. Two identical printers are two records."@en ;
+  sh:targetClass inv:Machine ;
+  sh:property
+    [ sh:path schema:name ; sh:name "name" ; sh:description "What people in the lab call it" ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path inv:equipmentType ; sh:name "equipment type" ; sh:description "One entry of the equipment type list" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path inv:lifecycle ; sh:name "in use" ; sh:description "inv:Planned, inv:InService or inv:Retired. Whether it works today is in Machine status" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( inv:Planned inv:InService inv:Retired ) ] ,
+    [ sh:path schema:category ; sh:name "Wikipedia type" ; sh:description "Wikipedia address of the type, for Open Know-Where" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:severity sh:Warning ] ,
+    [ sh:path schema:manufacturer ; sh:name "make" ; sh:description "As on the machine" ; sh:maxCount 1 ] ,
+    [ sh:path schema:model ; sh:name "model" ; sh:description "As on the machine" ; sh:maxCount 1 ] ,
+    [ sh:path schema:serialNumber ; sh:name "serial number" ; sh:description "Keep private" ; sh:maxCount 1 ] ,
+    [ sh:path inv:catalogueModel ; sh:name "catalogue model" ; sh:description "The shared record of this make and model" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path inv:workWidth ; sh:name "work width" ; sh:description "In millimetres" ; sh:maxCount 1 ; sh:node lab:LengthInMillimetres ] ,
+    [ sh:path inv:workLength ; sh:name "work length" ; sh:description "In millimetres" ; sh:maxCount 1 ; sh:node lab:LengthInMillimetres ] ,
+    [ sh:path inv:workHeight ; sh:name "work height" ; sh:description "In millimetres" ; sh:maxCount 1 ; sh:node lab:LengthInMillimetres ] ,
+    [ sh:path inv:laserPower ; sh:name "laser power" ; sh:description "In watts" ; sh:maxCount 1 ; sh:node lab:PowerInWatts ] ,
+    [ sh:path inv:worksMaterial ; sh:name "materials" ; sh:description "Entries of the material list" ; sh:nodeKind sh:IRI ] ,
+    [ sh:path inv:room ; sh:name "room" ; sh:description "The room record" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path inv:bookable ; sh:name "bookable" ; sh:description "May it be reserved?" ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ,
+    [ sh:path inv:quantity ; sh:name "quantity" ; sh:description "Not allowed: one record per physical machine" ; sh:maxCount 0 ; sh:message "One record per physical machine: do not write a quantity" ] ,
+    [ sh:path dct:conformsTo ; sh:name "standard" ; sh:description "The address of this standard" ; sh:hasValue std:machine\/1 ; sh:severity sh:Warning ] ,
+    [ sh:path dct:created ; sh:name "created" ; sh:description "When the record was first written; never changed" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ,
+    [ sh:path dct:modified ; sh:name "modified" ; sh:description "Last change, by any app" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .

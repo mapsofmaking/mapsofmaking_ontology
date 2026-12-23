@@ -7,6 +7,9 @@ The vocabulary of the [Maps of Making](https://mapsofmaking.org) map.
 | `mom:` | `https://mapsofmaking.org/ns/mom#` | `mom.ttl`, `sup.ttl` |
 | `core:` | `https://mapsofmaking.org/ns/core#` | `core.ttl` |
 | `iop:` | `https://mapsofmaking.org/ns/iop#` | `iop/iop.ttl` |
+| `mom:` for events | `https://mapsofmaking.org/ns/mom#` | `event.ttl` |
+| `lab:` | `https://mapsofmaking.org/ns/lab#` | `lab.ttl` (draft) |
+| record standards | `https://mapsofmaking.org/ns/standards/` | [`standards/`](standards/README.md) (draft) |
 | crosswalk | `https://mapsofmaking.org/ns/crosswalks/mom-to-okw` | `crosswalks/mom-to-okw.ttl` |
 
 Until 2026-10-25 the namespace was `https://nicolasdb.github.io/mapsofmaking_ontology/…`,
